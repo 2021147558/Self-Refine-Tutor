@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-refine-tutor"
+version = "0.1.0"
+description = "Feedback-driven math tutoring with Qwen2.5-Instruct"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4,<3", "transformers>=4.45,<5"]
+
+[project.optional-dependencies]
+demo = ["gradio>=5,<6"]
+eval = ["datasets>=3,<5"]
+
+[project.scripts]
+self-refine-tutor = "self_refine_tutor.app:main"
+self-refine-eval = "self_refine_tutor.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
